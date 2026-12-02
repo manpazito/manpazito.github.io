@@ -849,7 +849,6 @@ button, input, select, textarea {
   padding: 10px 14px;
   color: var(--bg);
   background: var(--primary-dark);
-  text-transform: uppercase;
   letter-spacing: 1px;
 }
 
@@ -987,10 +986,6 @@ button, input, select, textarea {
 
 .intro-text p::before {
   inset: -20px -26px;
-}
-
-.mobile-name-break {
-  display: none;
 }
 
 .intro {
@@ -1453,10 +1448,6 @@ a.btn:hover {
 
   .intro-section > .header-title {
     line-height: 1.2;
-  }
-
-  .mobile-name-break {
-    display: initial;
   }
 
   .intro {
@@ -2276,4 +2267,118 @@ a.btn.btn-outline:hover {
   height: auto;
   display: block;
   max-width: 400px;
+}
+
+/* Homepage photo carousel */
+.photo-carousel {
+  position: relative;
+  padding: 28px 0 12px;
+}
+
+/* burnt-orange band behind the photos, bleeding to the content edges */
+.photo-carousel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -48px;
+  right: -48px;
+  background: var(--primary);
+}
+
+.photo-carousel-track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding: 0 15%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.photo-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-carousel figure {
+  /* 100% of the padded track = 70% of its width, leaving 15% peeks */
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+  text-align: center;
+  opacity: 0.4;
+  transform: scale(0.92);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  cursor: pointer;
+}
+
+.photo-carousel figure.is-active {
+  opacity: 1;
+  transform: none;
+  cursor: default;
+}
+
+.photo-carousel img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--transit-dark);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.photo-carousel figcaption {
+  visibility: hidden;
+  color: #fff;
+}
+
+.photo-carousel figure.is-active figcaption {
+  visibility: visible;
+}
+
+.photo-carousel-btn {
+  position: absolute;
+  top: calc(50% - 40px);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.photo-carousel-btn:hover,
+.photo-carousel-btn:focus-visible {
+  background: var(--primary-dark);
+}
+
+.photo-carousel-btn.prev {
+  left: 4%;
+}
+
+.photo-carousel-btn.next {
+  right: 4%;
+}
+
+@media (max-width: 800px) {
+  .photo-carousel::before {
+    left: -16px;
+    right: -16px;
+  }
+
+  .photo-carousel-track {
+    gap: 8px;
+    padding: 0 10%;
+  }
+
+  .photo-carousel-btn.prev {
+    left: 0;
+  }
+
+  .photo-carousel-btn.next {
+    right: 0;
+  }
 }

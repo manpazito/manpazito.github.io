@@ -18,6 +18,15 @@
   <meta property="og:image" content="https://manpazito.github.io/assets/img/me.jpg" />
   <link rel="icon" type="image/png" href="/assets/img/icons/manpazito_icon.png" />
   <link rel="stylesheet" href="/assets/css/style.css" />
+  <style>
+    .hero-name img {
+      display: block;
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+    }
+  </style>
   <script defer src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
   <script type="application/ld+json">
 
@@ -50,7 +59,9 @@
 
     <main id="content">
       <div class="intro-section">
-        <h1 class="header-title">Manuel A. <br class="mobile-name-break" />Martínez García</h1>
+        <h1 class="header-title hero-name">
+          <img src="/assets/img/handwritten-name.svg" alt="Manuel A. Martínez García" width="1313" height="248" />
+        </h1>
 
         <div class="intro">
           <div class="intro-photo">
@@ -72,7 +83,7 @@
       </div>
 
       <div id="main-content">
-        <h2>About Me</h2>
+        <h2 id="about-me">About Me</h2>
 
         <p>
           I'm a Guatemalan transportation engineer pursuing an M.S. in Transportation Engineering
@@ -94,11 +105,57 @@
           plan for life after graduation.
         </p>
 
-        <div class="center section-spaced">
-          <img loading="lazy" src="/assets/img/cal_ite_team_photo.jpg"
-            alt="UC Berkeley Transportation Team at MidPac 2025 Conference" class="featured-image" />
-          <p class="image-caption">With the UC Berkeley Transportation Team at MidPac 2025</p>
+        <div class="photo-carousel section-spaced" aria-roledescription="carousel" aria-label="Photos">
+          <div class="photo-carousel-track" tabindex="0">
+            <figure>
+              <img loading="lazy" src="/assets/img/cal_ite_team_photo.jpg"
+                alt="UC Berkeley Transportation Team at MidPac 2025 Conference" />
+              <figcaption class="image-caption">With the UC Berkeley Transportation Team at MidPac 2025</figcaption>
+            </figure>
+            <figure>
+              <img loading="lazy" src="/assets/img/photos/calyber-teaching-tprep.jpg"
+                alt="Manuel and Santiago Karam Padilla teaching a Calyber data analytics session to students" />
+              <figcaption class="image-caption">Teaching the Calyber material we developed, with Santiago Karam Padilla</figcaption>
+            </figure>
+            <figure>
+              <img loading="lazy" src="/assets/img/photos/calyber-poster-chiwei-yan.jpg"
+                alt="Manuel and Professor Chiwei Yan beside the Calyber research poster" />
+              <figcaption class="image-caption">Presenting our Calyber poster at the Engineering Symposium with Professor Chiwei Yan</figcaption>
+            </figure>
+            <figure>
+              <img loading="lazy" src="/assets/img/photos/monarch-research-fellows.jpg"
+                alt="Group photo of the Monarch Research Fellows and staff" />
+              <figcaption class="image-caption">With the Monarch Research Fellows and Staff</figcaption>
+            </figure>
+          </div>
+          <button type="button" class="photo-carousel-btn prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="photo-carousel-btn next" aria-label="Next photo">&#8250;</button>
         </div>
+        <script>
+          document.querySelectorAll('.photo-carousel').forEach((c) => {
+            const t = c.querySelector('.photo-carousel-track');
+            const slides = [...t.children];
+            let i = 0, paused = false;
+            const go = (n) => {
+              i = (n + slides.length) % slides.length;
+              const s = slides[i];
+              t.scrollTo({ left: s.offsetLeft - (t.clientWidth - s.clientWidth) / 2, behavior: 'smooth' });
+            };
+            const io = new IntersectionObserver((es) => es.forEach((e) => {
+              e.target.classList.toggle('is-active', e.isIntersecting);
+              if (e.isIntersecting) i = slides.indexOf(e.target);
+            }), { root: t, threshold: 0.6 });
+            slides.forEach((s) => io.observe(s));
+            c.querySelector('.prev').onclick = () => go(i - 1);
+            c.querySelector('.next').onclick = () => go(i + 1);
+            slides.forEach((s, n) => s.addEventListener('click', () => n !== i && go(n)));
+            ['mouseenter', 'focusin'].forEach((ev) => c.addEventListener(ev, () => (paused = true)));
+            ['mouseleave', 'focusout'].forEach((ev) => c.addEventListener(ev, () => (paused = false)));
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              setInterval(() => !paused && !document.hidden && go(i + 1), 5000);
+            }
+          });
+        </script>
 
         <h2>Funding</h2>
         <ul>
@@ -188,6 +245,20 @@
           intern with UCLA College Corps, where I continue to mentor undergraduates one-on-one as they navigate
           college and plan for life after graduation.
         </p>
+
+        <h3>STEM Outreach</h3>
+        <p>
+          With <a href="/projects/cal-transpo/">Cal Transpo</a> and the Cal ITE STEM Outreach Team, I helped adapt
+          ITE's <i>Traveling Around Town</i> transportation design workshop and
+          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7308934824507973632/">presented it to three
+            groups of 6th graders</a> at Lincoln Middle School in Alameda in March 2025.
+        </p>
+        <div class="center section-spaced">
+          <img loading="lazy" src="/assets/img/photos/cal-ite-stem-outreach.jpg"
+            alt="Cal Transpo and Cal ITE volunteers holding student street-design worksheets in a middle school classroom"
+            class="featured-image" />
+          <p class="image-caption">Cal ITE STEM Outreach at Lincoln Middle School, March 2025</p>
+        </div>
 
         <h3>Engineering Projects</h3>
         <ul>
