@@ -26,11 +26,29 @@
         </div>
 
         <div id="main-content">
-          <p>Current research at UCLA’s HUMAN Lab on assigning tasks and routes to autonomous drones under risk.</p>
-
-          <p>I’m developing a mixed-integer model that revises assignments and routes when conditions change. The model accounts for battery reserves, deadlines, task reliability, and collision risk. I use synthetic simulations to evaluate task completion, energy use, and replanning cost.</p>
+          <p>Current research at UCLA’s <a href="https://sites.google.com/cornell.edu/youngseokim/human-lab">HUMAN Lab</a>, supervised by <a href="https://sites.google.com/cornell.edu/youngseokim/home">Prof. Youngseo Kim</a>, on assigning tasks and routes to autonomous drones under risk.</p>
 
           <p>
+            A small drone fleet serves delivery requests that arrive during a shift. Each request has
+            a deadline, and wind vortices and GNSS jammers make every flight risky. The planner must
+            keep each request’s probability of failure below a tolerance. It can choose safer paths
+            or send redundant drones, and it has to decide again whenever conditions change.
+          </p>
+
+          <h2>Approach</h2>
+          <p>
+            Each decision epoch is a mixed-integer program that allocates and routes the fleet under
+            a per-request reliability constraint. The planner works from a fleet picture that can lag
+            the truth when drones lose their link, and it replans when events change the situation.
+            I’m testing it in simulated delivery shifts at Camp Roberts South, California.
+          </p>
+
+          <p>A working paper is in progress, so I’ll post results here once it’s out.</p>
+
+          <p>
+            <a href="https://github.com/HUMAN-Lab-UCLA/risk-constraint-alloc-routing" class="btn btn-primary github-button" target="_blank" rel="noopener">
+              <img src="/assets/img/icons/github.svg" alt="" aria-hidden="true" class="repo-icon" />GitHub Repo (Private)
+            </a>
             <a href="/projects/" class="btn btn-outline">Back to Projects</a>
           </p>
         </div>

@@ -1,7 +1,6 @@
 (function (window) {
   'use strict';
 
-  var pdfUrl = '/assets/presentations/cvrp-machine-learning-approaches.pdf';
   var pdfWorkerUrl = '/assets/js/lib/pdfjs/pdf.worker.min.js';
   var currentSlide = 1;
   var pdfDocument;
@@ -18,6 +17,8 @@
       return;
     }
 
+    var container = document.getElementById('presentation-viewer-container');
+    var pdfUrl = container && container.dataset.pdf;
     var canvas = document.getElementById('presentation-canvas');
     var wrapper = document.getElementById('presentation-canvas-wrapper');
     var previousButton = document.getElementById('prev-slide');
@@ -25,7 +26,7 @@
     var currentSlideElement = document.getElementById('current-slide');
     var totalSlidesElement = document.getElementById('total-slides');
 
-    if (!canvas || !wrapper || !previousButton || !nextButton || !currentSlideElement || !totalSlidesElement) {
+    if (!pdfUrl || !canvas || !wrapper || !previousButton || !nextButton || !currentSlideElement || !totalSlidesElement) {
       return;
     }
 

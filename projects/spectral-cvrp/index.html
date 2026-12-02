@@ -26,11 +26,49 @@
         </div>
 
         <div id="main-content">
-          <p>Research on using spectral features and learned edge priorities to initialize capacitated vehicle routing solvers.</p>
-
-          <p>I compare candidate starting routes against conventional methods under matched time budgets, using the same downstream solver and independent feasibility checks.</p>
+          <p>Research at UCLA’s <a href="https://sites.google.com/cornell.edu/youngseokim/human-lab">HUMAN Lab</a>, supervised by <a href="https://sites.google.com/cornell.edu/youngseokim/home">Prof. Youngseo Kim</a>, on using spectral features and learned edge priorities to initialize capacitated vehicle routing solvers.</p>
 
           <p>
+            Learned “better first guesses” for vehicle routing often disappear once a strong
+            improvement heuristic runs. Every comparison here holds the downstream solver fixed,
+            charges the learned component’s compute time to the time budget, and checks every
+            route independently for feasibility.
+          </p>
+
+          <h2>Approach</h2>
+          <p>
+            Earlier learned initializers I built did not beat a strong classical start once
+            <a href="https://pyvrp.org/">PyVRP</a> ran. The current study moves the learned signal to
+            the short list of candidate neighbors each customer may connect to, which is where
+            improvement heuristics spend their time. One learned prior plugs into several existing
+            solvers without changing them.
+          </p>
+
+          <h2>Early results</h2>
+          <p>
+            On the standard <a href="https://galgos.inf.puc-rio.br/cvrplib/en/instances">X benchmark</a>, the learned candidate lists recover more edges of
+            best-known solutions than nearest-neighbor lists, and they help PyVRP most when
+            neighborhoods must stay small. A paper is in preparation.
+          </p>
+
+          <figure class="project-figure">
+            <img class="featured-image" src="/assets/img/projects/spectral-cvrp/recall-vs-k.png"
+              width="680" height="520"
+              alt="Share of best-known-solution edges covered by candidate lists of size 5 to 20. The learned prior covers more edges than plain nearest neighbors and a distance-only learner at every size." />
+            <figcaption class="image-caption">Best-known-solution edges covered by each customer’s top-k candidates, 100 held-out X instances.</figcaption>
+          </figure>
+
+          <figure class="project-figure">
+            <img class="featured-image" src="/assets/img/projects/spectral-cvrp/gap-vs-k.png"
+              width="680" height="520"
+              alt="Mean final gap to the best-known solution in PyVRP by candidate list size. The learned prior has the lowest gap at sizes 5, 8, and 12; at size 20 all list types are about equal." />
+            <figcaption class="image-caption">Final PyVRP gap at a 10-second budget by candidate list size.</figcaption>
+          </figure>
+
+          <p>
+            <a href="https://github.com/manpazito/spectral-cvrp-heuristics" class="btn btn-primary github-button" target="_blank" rel="noopener">
+              <img src="/assets/img/icons/github.svg" alt="" aria-hidden="true" class="repo-icon" />GitHub Repo
+            </a>
             <a href="/projects/" class="btn btn-outline">Back to Projects</a>
           </p>
         </div>

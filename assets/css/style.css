@@ -1673,7 +1673,8 @@ a.btn.btn-outline:hover {
 
 [data-project="drone-battery"] .project-figure,
 [data-project="plane-boarding"] .project-figure,
-[data-project="multimodal-bike-router"] .project-figure {
+[data-project="multimodal-bike-router"] .project-figure,
+[data-project="spectral-cvrp"] .project-figure {
   max-width: 680px;
   margin-inline: auto;
 }
