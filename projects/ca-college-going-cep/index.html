@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>California High School College-Going Rates &amp; CEP Partner Analysis | Manuel Martinez Garcia</title>
-    <meta name="description" content="Exploratory analysis of California high-school college-going rates and CEP partner school patterns across counties and districts." />
+    <title>College Access Data Analysis with CEP | Manuel Martinez Garcia</title>
+    <meta name="description" content="Data analysis for UC Berkeley's Center for Educational Partnerships: statewide college-going patterns, A–G eligibility, and how academic preparation connects to college enrollment and persistence." />
     <meta name="author" content="Manuel Martinez Garcia" />
-    <meta property="og:title" content="California High School College-Going Rates &amp; CEP Partner Analysis | Manuel Martinez Garcia" />
-    <meta property="og:description" content="Exploratory analysis of college-going outcomes across California and CEP partner school patterns." />
+    <meta property="og:title" content="College Access Data Analysis with CEP | Manuel Martinez Garcia" />
+    <meta property="og:description" content="Data analysis for UC Berkeley's Center for Educational Partnerships: statewide college-going patterns, A–G eligibility, and how academic preparation connects to college enrollment and persistence." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://manpazito.github.io/projects/ca-college-going-cep/" />
     <meta property="og:image" content="https://manpazito.github.io/assets/img/me.jpg" />
@@ -22,7 +22,7 @@
 
       <main id="content">
         <div class="intro-section header-offset">
-          <h1 class="header-title">California High School College-Going Rates &amp; CEP Partner Analysis</h1>
+          <h1 class="header-title">College Access Data Analysis with CEP</h1>
         </div>
 
         <div id="main-content">
@@ -35,33 +35,69 @@
           </p>
 
           <p>
-            This project introduces exploratory data analysis using education data. The analysis
-            examines college-going rates across California high schools and compares CEP partner
-            schools to other schools across the state.
+            At UC Berkeley’s <a href="https://cep.berkeley.edu/">Center for Educational Partnerships</a> (CEP),
+            I work on data analysis that supports the center’s college access programs. The work moves from the
+            statewide picture down to individual students: where college-going rates are higher or lower across
+            California, which students are on track to be eligible for the UC and CSU systems, and whether that
+            preparation carries through to college enrollment and persistence.
           </p>
 
+          <h2>Statewide College-Going Patterns</h2>
           <p>
-            The goal is to identify geographic patterns and better understand where CEP
-            partnerships are located relative to college-going outcomes.
+            The first project used public, school-level data to look at college-going rates across California high
+            schools and to place CEP partner schools in that statewide context.
           </p>
-
           <ul>
-            <li>How do college-going rates vary across California counties and school districts?</li>
-            <li>What patterns do you notice about CEP partner schools compared to other schools?</li>
+            <li>Cleaned and validated the source data, audited missing values, and matched schools to geographic
+              boundaries and census neighborhood indicators.</li>
+            <li>Compared outcomes across counties, districts, and school characteristics such as size and charter
+              status, and mapped where partner schools are located.</li>
+            <li>Tested how much partner-school comparisons change once differences in school size and community
+              context are taken into account, using weighted comparisons and regression models.</li>
           </ul>
-
           <p>
-            A public repository for this project will be linked here once available.
+            The clearest takeaway was how much place matters: outcomes vary a lot between counties and even more
+            between districts. It also showed how easily a simple average can mislead. School-level and
+            student-weighted views can tell different stories, and a single-year snapshot can describe where
+            programs work but cannot measure their effect on its own. Following schools over time is the natural next
+            step.
+          </p>
+
+          <h2>A–G Eligibility and Academic Preparation</h2>
+          <p>
+            Many California students graduate from high school without completing the A–G course sequence required
+            for UC and CSU admission, and many of them are only a course or two short. The second project used
+            student progress records to track A–G progress for students in CEP’s programs.
+          </p>
+          <ul>
+            <li>Built a pipeline that combined records from several schools into one consistent, de-duplicated
+              dataset.</li>
+            <li>Grouped students as meeting, close to meeting, or not meeting A–G requirements, and broke progress
+              down by school, grade level, and subject area.</li>
+            <li>Identified students close to eligibility who would most benefit from targeted support, and which
+              subjects most often stood in the way.</li>
+          </ul>
+          <p>
+            Students tend to fall off track early in high school, and math and English are the most common gaps.
+            Many students who are close to eligibility are missing a single course, which makes them a practical group
+            for counselors and advisors to focus on.
+          </p>
+
+          <h2>From Preparation to College Outcomes</h2>
+          <p>
+            The current project, done with a teammate, links A–G preparation data with college enrollment and
+            persistence records to ask whether students who are academically prepared go on to enroll in and stay in
+            college. I lead the academic preparation side. We are looking at how outcomes differ by eligibility
+            status, at two-year and four-year pathways, and at missed opportunities, such as eligible students who
+            do not enroll. The goal is a set of recommendations for CEP programs, counselors, and schools.
           </p>
 
           <p>
-            <i>Expected project-page deliverable: mid April.</i>
+            <i>Because these projects use student and partner-school records, the code, data, and detailed results
+            are kept internal to CEP.</i>
           </p>
 
           <p>
-            <a href="https://github.com/manpazito/cep-college-outcomes" target="_blank" rel="noopener" class="btn btn-primary github-button">
-              <img src="/assets/img/icons/github.svg" alt="" aria-hidden="true" class="repo-icon" />GitHub Repo
-            </a>
             <a href="/projects/" class="btn btn-outline">Back to Projects</a>
           </p>
         </div>

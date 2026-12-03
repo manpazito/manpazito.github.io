@@ -127,6 +127,11 @@
                 alt="Group photo of the Monarch Research Fellows and staff" />
               <figcaption class="image-caption">With the Monarch Research Fellows and Staff</figcaption>
             </figure>
+            <figure>
+              <img loading="lazy" src="/assets/img/photos/cal-ite-stem-outreach.jpg"
+                alt="Cal Transpo and Cal ITE volunteers holding student street-design worksheets in a middle school classroom" />
+              <figcaption class="image-caption">Cal ITE STEM Outreach at Lincoln Middle School, March 2025</figcaption>
+            </figure>
           </div>
           <button type="button" class="photo-carousel-btn prev" aria-label="Previous photo">&#8249;</button>
           <button type="button" class="photo-carousel-btn next" aria-label="Next photo">&#8250;</button>
@@ -134,13 +139,33 @@
         <script>
           document.querySelectorAll('.photo-carousel').forEach((c) => {
             const t = c.querySelector('.photo-carousel-track');
+            // a full copy of the photos on each side makes the strip endless
+            const real = [...t.children], N = real.length;
+            const copy = () => real.map((s) => { const k = s.cloneNode(true); k.setAttribute('aria-hidden', 'true'); return k; });
+            t.prepend(...copy());
+            t.append(...copy());
             const slides = [...t.children];
-            let i = 0, paused = false;
-            const go = (n) => {
-              i = (n + slides.length) % slides.length;
+            let i = N, paused = false, settle;
+            const go = (n, behavior = 'smooth') => {
+              i = n;
               const s = slides[i];
-              t.scrollTo({ left: s.offsetLeft - (t.clientWidth - s.clientWidth) / 2, behavior: 'smooth' });
+              t.scrollTo({ left: s.offsetLeft - (t.clientWidth - s.clientWidth) / 2, behavior });
             };
+            go(N, 'instant');
+            // once scrolling stops on a copy, silently jump to the same photo in the middle set
+            t.addEventListener('scroll', () => {
+              clearTimeout(settle);
+              settle = setTimeout(() => {
+                if (i >= N && i < 2 * N) return;
+                const j = (i % N) + N;
+                t.classList.add('no-anim');
+                slides[i].classList.remove('is-active');
+                slides[j].classList.add('is-active');
+                go(j, 'instant');
+                t.offsetWidth; // apply without transitions before re-enabling them
+                t.classList.remove('no-anim');
+              }, 150);
+            });
             const io = new IntersectionObserver((es) => es.forEach((e) => {
               e.target.classList.toggle('is-active', e.isIntersecting);
               if (e.isIntersecting) i = slides.indexOf(e.target);
@@ -234,31 +259,24 @@
           <img src="/assets/img/citris-banatao-logo.png" alt="CITRIS Banatao logo" class="research-entry-logo" />
         </p>
 
-        <h3>College Access and Mentoring</h3>
+        <h3>Expanding Access to Education</h3>
+        <p>
+          I care about helping students see a path into college and engineering, from middle school through graduation.
+          With <a href="/projects/cal-transpo/">Cal Transpo</a>, I was part of the Cal ITE STEM Outreach Team that
+          adapted ITE's <i>Traveling Around Town</i> transportation design workshop, piloted it at Cal ITE general
+          meetings, and <a href="https://lnkd.in/p/gWSQ95ZB">presented it to three groups of 6th graders</a> at
+          Lincoln Middle School in Alameda in March 2025. Students redesigned the streets around their own school, and a
+          transportation-themed "Would You Rather" game got them talking about how they get around town.
+        </p>
         <p>
           At UC Berkeley’s <a href="https://cep.berkeley.edu/">Center for Educational Partnerships</a>,
           I <a href="/projects/ca-college-going-cep/">analyzed college-going rates</a> across California
-          high schools and compared CEP partner schools with statewide patterns. I've also worked in the past as mentor
-          for underrepresented students in the College of Engineering with the <a
+          high schools and compared CEP partner schools with statewide patterns. I also mentored underrepresented
+          students in the College of Engineering through the <a
             href="https://engineering.berkeley.edu/students/programs/engineering-mentor-program/">Engineering Mentorship
-            Program</a> . Now, as a graduate
-          intern with UCLA College Corps, where I continue to mentor undergraduates one-on-one as they navigate
-          college and plan for life after graduation.
+            Program</a>. Now, as a graduate intern with UCLA College Corps, I continue to mentor undergraduates
+          one-on-one as they navigate college and plan for life after graduation.
         </p>
-
-        <h3>STEM Outreach</h3>
-        <p>
-          With <a href="/projects/cal-transpo/">Cal Transpo</a> and the Cal ITE STEM Outreach Team, I helped adapt
-          ITE's <i>Traveling Around Town</i> transportation design workshop and
-          <a href="https://www.linkedin.com/feed/update/urn:li:activity:7308934824507973632/">presented it to three
-            groups of 6th graders</a> at Lincoln Middle School in Alameda in March 2025.
-        </p>
-        <div class="center section-spaced">
-          <img loading="lazy" src="/assets/img/photos/cal-ite-stem-outreach.jpg"
-            alt="Cal Transpo and Cal ITE volunteers holding student street-design worksheets in a middle school classroom"
-            class="featured-image" />
-          <p class="image-caption">Cal ITE STEM Outreach at Lincoln Middle School, March 2025</p>
-        </div>
 
         <h3>Engineering Projects</h3>
         <ul>

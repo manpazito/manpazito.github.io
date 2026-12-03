@@ -1665,7 +1665,9 @@ a.btn.btn-outline:hover {
 [data-project="drone-battery"] .project-figure,
 [data-project="plane-boarding"] .project-figure,
 [data-project="multimodal-bike-router"] .project-figure,
-[data-project="spectral-cvrp"] .project-figure {
+[data-project="spectral-cvrp"] .project-figure,
+[data-project="311-equity"] .project-figure,
+[data-project="i405-ramp-metering"] .project-figure {
   max-width: 680px;
   margin-inline: auto;
 }
@@ -2310,6 +2312,10 @@ a.btn.btn-outline:hover {
   transform: scale(0.92);
   transition: opacity 0.5s ease, transform 0.5s ease;
   cursor: pointer;
+}
+
+.photo-carousel-track.no-anim figure {
+  transition: none;
 }
 
 .photo-carousel figure.is-active {

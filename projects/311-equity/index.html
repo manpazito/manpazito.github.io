@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>311 Neighborhood Equity Analysis | Manuel Martinez Garcia</title>
-    <meta name="description" content="Research analysis of 311 service requests to evaluate neighborhood-level equity in response patterns and access to city services." />
+    <meta name="description" content="Where San Francisco residents report problems through 311, how fast the city responds, and which neighborhoods wait longer than their requests explain, using 2023 311 records and ACS census data." />
     <meta name="author" content="Manuel Martinez Garcia" />
     <meta property="og:title" content="311 Neighborhood Equity Analysis | Manuel Martinez Garcia" />
-    <meta property="og:description" content="Research analysis of 311 service requests to evaluate neighborhood-level equity." />
+    <meta property="og:description" content="Where San Francisco residents report problems through 311, how fast the city responds, and which neighborhoods wait longer than their requests explain, using 2023 311 records and ACS census data." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://manpazito.github.io/projects/311-equity/" />
     <meta property="og:image" content="https://manpazito.github.io/assets/img/me.jpg" />
@@ -27,36 +27,111 @@
 
         <div id="main-content">
           <p>
-            This project analyzes the relationship between <b>311 service requests</b> and
-            <b>household income</b> across San Francisco neighborhoods (2010-2020). It explores how
-            patterns of civic reporting vary by income level to highlight potential disparities in
-            access to city services.
+            San Francisco’s 311 line is how residents report overflowing garbage cans, illegal dumping, graffiti, broken
+            sidewalks, and other non-emergency problems. Since the city responds to what gets reported, 311 equity
+            means two things: who reports problems in the first place, and how quickly the city resolves them once they
+            do. This project asked whether either one differs across neighborhoods.
           </p>
 
           <p>
-            <a href="https://github.com/manpazito/311-neighborhood-equity" target="_blank" rel="noopener" class="btn btn-primary">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="repo-icon">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-              </svg>
-              GitHub Repo
+            It was the final project for CY PLAN 101 at UC Berkeley (Fall 2025), done with Leslie Veliz and Felix
+            Zhang. We combined about 660,000 311 requests from 2023 with American Community Survey (ACS) five-year
+            estimates for the city’s census tracts: median household income, poverty rate, renter share, educational
+            attainment, and racial and ethnic composition. Each request was matched to the tract it was reported in.
+          </p>
+
+          <h2>Where Requests Come From</h2>
+          <p>
+            Request volume is concentrated in dense, central neighborhoods, especially around the Mission, SoMa, and
+            Civic Center, while the western and southern parts of the city report far less. Volume alone is not a measure
+            of need: a busy tract may have more problems, more people passing through, or simply more residents who
+            know to call.
+          </p>
+
+          <figure class="project-figure">
+            <img class="featured-image" src="/assets/img/projects/311-equity/choropleth-311-requests-by-tract.webp" width="1404" height="1600"
+              loading="lazy"
+              alt="Map of San Francisco census tracts shaded by number of 311 requests in 2023. The highest counts are in the Mission, SoMa, and around Golden Gate Park; the west and south are much lower." />
+            <figcaption class="image-caption">311 service requests by census tract, 2023.</figcaption>
+          </figure>
+
+          <p>
+            What people report also changes across the city. Overflowing garbage cans lead in most of the north and
+            west, general cleaning in the eastern neighborhoods, and bulky items in the southern residential areas. Since
+            some request types take much longer to resolve than others, neighborhoods can’t be compared on raw response
+            times without accounting for this mix.
+          </p>
+
+          <figure class="project-figure">
+            <img class="featured-image" src="/assets/img/projects/311-equity/top-service-by-tract.webp" width="1600" height="953" loading="lazy"
+              alt="Map of San Francisco census tracts colored by most common 311 request type: overflowing garbage cans across the north and west, general cleaning in the east, bulky items in the south, with scattered tracts led by illegal parking, abandoned vehicles, or encampment reports." />
+            <figcaption class="image-caption">Most common 311 request type in each census tract.</figcaption>
+          </figure>
+
+          <h2>How Long Requests Take</h2>
+          <p>
+            Resolution time (hours from when a request is opened to when it is closed) depends heavily on the type of
+            request. Infrastructure repairs such as damaged public toilets, sewer vent covers, and sidewalks take weeks
+            on average, and most types have a long tail of a few extreme delays that pull averages up.
+          </p>
+
+          <figure class="project-figure">
+            <img class="featured-image" src="/assets/img/projects/311-equity/avg-resolution-by-service-type.webp" width="1600" height="1057"
+              loading="lazy"
+              alt="Bar chart of average resolution time for the 20 slowest 311 service types with at least 20 resolved requests, from about 880 hours for damaged public toilet kiosks down to about 360 hours for utility excavation." />
+            <figcaption class="image-caption">Average resolution time for the 20 slowest service types (at least 20 resolved requests each).</figcaption>
+          </figure>
+
+          <h2>Slower Than Expected</h2>
+          <p>
+            To separate neighborhood differences from differences in what was requested, we fit a regression at the
+            request level that predicts resolution time from the service type, tract income, renter share, and the
+            tract’s total request volume. The residual, actual time minus predicted time, shows whether a request took
+            longer than a similar request elsewhere would. Averaging residuals by tract gives a map of where service is
+            slower or faster than the request mix explains.
+          </p>
+
+          <figure class="project-figure">
+            <img class="featured-image" src="/assets/img/projects/311-equity/residual-delays-choropleth.webp" width="1276" height="1600"
+              loading="lazy"
+              alt="Map of San Francisco census tracts shaded from blue (faster than expected) to red (slower than expected) after controlling for service type, demographics, and request volume. Slower tracts appear in the southeast, the southwest, along Golden Gate Park, and parts of the eastern waterfront." />
+            <figcaption class="image-caption">Average residual delay by tract after controlling for service type, demographics, and request volume. Red is slower than expected; blue is faster.</figcaption>
+          </figure>
+
+          <p>
+            The method mattered as much as the model. Ranking tracts by their mean residual and by their median residual
+            gave almost completely different lists: only one tract appeared in both top 15s. The mean is driven by a
+            handful of very long delays, while the median reflects what a typical request experiences. Using the
+            median and rank (Spearman) correlations, tracts with more renters tended to have slower everyday service,
+            and higher-income tracts were slightly faster. Poverty rate on its own showed no clear relationship.
+          </p>
+
+          <h2>Who Reports</h2>
+          <p>
+            We also looked for “silent” tracts, the quarter of tracts with the lowest requests per resident. Their incomes
+            were not meaningfully different from the rest of the city, but they had far fewer renters. Lower reporting
+            may have more to do with housing and land use than with income, which is a reminder that low 311 volume can mean
+            either fewer problems or fewer people reporting them, and the data alone cannot tell which.
+          </p>
+
+          <h2>Takeaways</h2>
+          <ul>
+            <li>311 equity has several parts: who reports, what gets reported, and how fast it is resolved.</li>
+            <li>Raw averages hide a lot. Comparisons need to adjust for service type and use measures that are robust to
+              extreme delays.</li>
+            <li>After those adjustments, renter-heavy neighborhoods tend to face slower typical service, a pattern
+              the city could track with residual-based monitoring rather than average response times alone.</li>
+          </ul>
+          <p>
+            The analysis is observational, so it shows where differences are, not why. Agency staffing and how requests
+            are closed out are not in the data, and ACS estimates are multi-year averages.
+          </p>
+
+          <p>
+            <a href="https://github.com/manpazito/311-neighborhood-equity" target="_blank" rel="noopener" class="btn btn-primary github-button">
+              <img src="/assets/img/icons/github.svg" alt="" aria-hidden="true" class="repo-icon" />GitHub Repo
             </a>
             <a href="https://arcg.is/0fnbnW0" target="_blank" rel="noopener" class="btn btn-primary">ArcGIS StoryMap</a>
-          </p>
-
-          <p>
-            The analysis combines San Francisco 311 service-request records with American Community
-            Survey neighborhood demographics to study how non-emergency civic reporting intensity
-            relates to household income across neighborhoods.
-          </p>
-
-          <p>
-            The project emphasizes data cleaning, geospatial joins, and visual/statistical
-            comparison of reporting patterns by income group.
-          </p>
-
-          <p>
-            For complete data workflow details, scripts, figures, and documentation, see the GitHub
-            repository linked above.
           </p>
 
           <p>
